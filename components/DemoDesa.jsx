@@ -1,4 +1,5 @@
 'use client';
+import { useBahasa } from '@/components/Bahasa';
 
 import { useState } from 'react';
 
@@ -15,6 +16,8 @@ const KOSONG = { nama: '', jabatan: '', tugas: '' };
 const inisial = (nama) => nama.split(/\s+/).map((k) => k[0]).join('').slice(0, 2).toUpperCase();
 
 export default function DemoDesa() {
+  const { t } = useBahasa();
+
   const [pengurus, setPengurus] = useState(AWAL);
   const [tampilan, setTampilan] = useState('sekretaris');
   const [isian, setIsian] = useState(KOSONG);
@@ -58,8 +61,8 @@ export default function DemoDesa() {
 
   return (
     <div className="panggung desa">
-      <div className="desa-tab" role="group" aria-label="Pilih tampilan">
-        {[['sekretaris', 'Sekretaris'], ['warga', 'Warga']].map(([k, label]) => (
+      <div className="desa-tab" role="group" aria-label={t("Pilih tampilan")}>
+        {[["sekretaris", t("Sekretaris")], ["warga", t("Warga")]].map(([k, label]) => (
           <button key={k} type="button" aria-pressed={tampilan === k} onClick={() => setTampilan(k)}>{label}</button>
         ))}
       </div>
@@ -67,49 +70,47 @@ export default function DemoDesa() {
       {tampilan === 'sekretaris' ? (
         <div className="desa-admin">
           <form className="desa-form" onSubmit={simpan}>
-            <label>Nama<input value={isian.nama} maxLength={40} onChange={ganti('nama')} /></label>
-            <label>
-              Jabatan
-              <select value={isian.jabatan} onChange={ganti('jabatan')}>
-                <option value="">Pilih jabatan</option>
-                {JABATAN.map((j) => <option key={j} value={j}>{j}{terisi(j) ? ' (terisi)' : ''}</option>)}
+            <label>{t("Nama")}<input value={isian.nama} maxLength={40} onChange={ganti("nama")} /></label>
+            <label>{t("Jabatan")}<select value={isian.jabatan} onChange={ganti("jabatan")}>
+                <option value="">{t("Pilih jabatan")}</option>
+                {JABATAN.map((j) => <option key={j} value={j}>{t(j)}{terisi(j) ? t(" (terisi)") : ''}</option>)}
               </select>
             </label>
-            <label>Tugas<input value={isian.tugas} maxLength={60} onChange={ganti('tugas')} /></label>
+            <label>{t("Tugas")}<input value={isian.tugas} maxLength={60} onChange={ganti("tugas")} /></label>
             <div className="desa-aksi">
-              <button type="submit" className="tombol tombol-gelap">{ubah ? 'Simpan perubahan' : 'Tambah pengurus'}</button>
-              {ubah && <button type="button" className="tombol tombol-garis-gelap" onClick={batal}>Batal</button>}
+              <button type="submit" className="tombol tombol-gelap">{ubah ? t("Simpan perubahan") : t("Tambah pengurus")}</button>
+              {ubah && <button type="button" className="tombol tombol-garis-gelap" onClick={batal}>{t("Batal")}</button>}
             </div>
           </form>
-          <p className="pesan" aria-live="polite">{pesan}</p>
+          <p className="pesan" aria-live="polite">{t(pesan)}</p>
           <ul className="desa-daftar">
             {urut.map((p) => (
               <li key={p.id}>
-                <div><b>{p.nama}</b><span>{p.jabatan}</span></div>
-                <button type="button" aria-label={`Ubah ${p.nama}`} onClick={() => mulaiUbah(p)}>Ubah</button>
-                <button type="button" aria-label={`Hapus ${p.nama}`} onClick={() => hapus(p)}>Hapus</button>
+                <div><b>{p.nama}</b><span>{t(p.jabatan)}</span></div>
+                <button type="button" aria-label={`Ubah ${p.nama}`} onClick={() => mulaiUbah(p)}>{t("Ubah")}</button>
+                <button type="button" aria-label={`Hapus ${p.nama}`} onClick={() => hapus(p)}>{t("Hapus")}</button>
               </li>
             ))}
-            {!urut.length && <li>Belum ada pengurus. Tambahkan dari formulir di atas.</li>}
+            {!urut.length && <li>{t("Belum ada pengurus. Tambahkan dari formulir di atas.")}</li>}
           </ul>
         </div>
       ) : (
         <div className="desa-warga">
-          <h4>Pengurus Desa</h4>
+          <h4>{t("Pengurus Desa")}</h4>
           <ul>
             {urut.map((p) => (
               <li key={p.id}>
                 <i style={{ background: WARNA[JABATAN.indexOf(p.jabatan)] }}>{inisial(p.nama)}</i>
                 <b>{p.nama}</b>
-                <span>{p.jabatan}</span>
-                <small>{p.tugas}</small>
+                <span>{t(p.jabatan)}</span>
+                <small>{t(p.tugas)}</small>
               </li>
             ))}
           </ul>
-          {!urut.length && <p>Data pengurus desa belum tersedia.</p>}
+          {!urut.length && <p>{t("Data pengurus desa belum tersedia.")}</p>}
         </div>
       )}
-      <p className="catatan">Nama dan jabatan hanya contoh. Data tersimpan di halaman ini saja, tanpa server.</p>
+      <p className="catatan">{t("Nama dan jabatan hanya contoh. Data tersimpan di halaman ini saja, tanpa server.")}</p>
     </div>
   );
 }

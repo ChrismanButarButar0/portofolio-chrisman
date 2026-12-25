@@ -1,4 +1,5 @@
 'use client';
+import { useBahasa } from '@/components/Bahasa';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { profil } from '@/data/profil';
@@ -23,6 +24,8 @@ function buatProgram(gl) {
 }
 
 export default function Danau() {
+  const { t } = useBahasa();
+
   const kanvasRef = useRef(null);
   const jamRef = useRef(9);
   const riakRef = useRef([]);
@@ -244,16 +247,13 @@ export default function Danau() {
       <PenghuniDanau ufukY={UFUK_Y} suasana={suasana} />
       <div className="danau-isi">
         <h1 className={tanpaWebgl ? 'nama-cadangan' : 'hanya-pembaca'}>{profil.nama}</h1>
-        <p className="danau-kalimat">
-          Saya Chrisman Butar-Butar, mahasiswa D3 Institut Teknologi Del di tepi Danau Toba dan pemegang AWS Certified Developer.
-          Aplikasi web dan AI buatan saya bisa Anda mainkan di bawah permukaan ini.
-        </p>
+        <p className="danau-kalimat">{t("Saya Chrisman Butar-Butar, mahasiswa D3 Institut Teknologi Del di tepi Danau Toba dan pemegang AWS Certified Developer. Aplikasi web dan AI buatan saya bisa Anda mainkan di bawah permukaan ini.")}</p>
         <div className="danau-tombol">
-          <a className="tombol" href="#proyek">Menyelam ke proyek</a>
-          {!animasi && <button type="button" className="tombol tombol-hidup" onClick={() => aturAnimasi(true)}>Hidupkan danau</button>}
+          <a className="tombol" href="#proyek">{t("Menyelam ke proyek")}</a>
+          {!animasi && <button type="button" className="tombol tombol-hidup" onClick={() => aturAnimasi(true)}>{t("Hidupkan danau")}</button>}
         </div>
         <div className="waktu">
-          <label htmlFor="jam">Di Toba pukul {tulisJam(jam)}</label>
+          <label htmlFor="jam">{t("Di Toba pukul ")}{tulisJam(jam)}</label>
           <input
             id="jam"
             type="range"
@@ -268,8 +268,8 @@ export default function Danau() {
             }}
           />
           <div className="waktu-tombol">
-            <button type="button" aria-pressed={hujan} onClick={() => setHujan(!hujan)}>{hujan ? 'Hentikan hujan' : 'Turunkan hujan'}</button>
-            {!ikutJamAsli && <button type="button" onClick={() => setIkutJamAsli(true)}>Jam sekarang</button>}
+            <button type="button" aria-pressed={hujan} onClick={() => setHujan(!hujan)}>{hujan ? t("Hentikan hujan") : t("Turunkan hujan")}</button>
+            {!ikutJamAsli && <button type="button" onClick={() => setIkutJamAsli(true)}>{t("Jam sekarang")}</button>}
           </div>
         </div>
       </div>

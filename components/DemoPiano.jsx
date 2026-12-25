@@ -1,4 +1,5 @@
 'use client';
+import { useBahasa } from '@/components/Bahasa';
 
 import { useEffect, useRef, useState } from 'react';
 
@@ -28,6 +29,8 @@ function keAngka(midi, doPc) {
 }
 
 export default function DemoPiano() {
+  const { t } = useBahasa();
+
   const [doPc, setDoPc] = useState(0);
   const [catatan, setCatatan] = useState([]);
   const [tekan, setTekan] = useState(null);
@@ -97,17 +100,17 @@ export default function DemoPiano() {
   const putih = NADA.filter((m) => !hitam(m));
   return (
     <div className="panggung piano">
-      <div className="piano-angka" aria-live="polite" aria-label="Not angka">
+      <div className="piano-angka" aria-live="polite" aria-label={t("Not angka")}>
         {catatan.length ? catatan.map((m, i) => {
           const a = keAngka(m, doPc);
           return (
-            <span key={i} className={a.coret ? 'coret' : undefined} title={NAMA[m % 12] + Math.floor(m / 12 - 1)}>
+            <span key={i} className={a.coret ? "coret" : undefined} title={NAMA[m % 12] + Math.floor(m / 12 - 1)}>
               <i>{Array.from({ length: Math.max(0, a.oktaf) }, (_, n) => <b key={n} />)}</i>
               {a.angka}
               <i>{Array.from({ length: Math.max(0, -a.oktaf) }, (_, n) => <b key={n} />)}</i>
             </span>
           );
-        }) : <em>Tekan tuts, not angkanya muncul di sini.</em>}
+        }) : <em>{t("Tekan tuts, not angkanya muncul di sini.")}</em>}
       </div>
       <div className="piano-tuts">
         {putih.map((m, i) => (
@@ -125,14 +128,14 @@ export default function DemoPiano() {
         })}
       </div>
       <div className="piano-kendali">
-        <label htmlFor="do">Do =</label>
+        <label htmlFor="do">{t("Do =")}</label>
         <select id="do" value={doPc} onChange={(e) => setDoPc(Number(e.target.value))}>
           {KUNCI.map(([n, pc]) => <option key={n} value={pc}>{n}</option>)}
         </select>
-        <button type="button" className="tombol tombol-gelap" onClick={putarContoh}>Putar contoh</button>
-        <button type="button" className="tombol tombol-garis-gelap" disabled={!catatan.length} onClick={() => setCatatan([])}>Hapus</button>
+        <button type="button" className="tombol tombol-gelap" onClick={putarContoh}>{t("Putar contoh")}</button>
+        <button type="button" className="tombol tombol-garis-gelap" disabled={!catatan.length} onClick={() => setCatatan([])}>{t("Hapus")}</button>
       </div>
-      <p className="catatan">Di komputer, tombol A sampai ; juga memainkan tuts. Ganti "Do =" untuk melihat angkanya berubah.</p>
+      <p className="catatan">{t("Di komputer, tombol A sampai ; juga memainkan tuts. Ganti \"Do =\" untuk melihat angkanya berubah.")}</p>
     </div>
   );
 }

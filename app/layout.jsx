@@ -1,3 +1,4 @@
+import { BahasaProvider } from '@/components/Bahasa';
 import localFont from 'next/font/local';
 import './globals.css';
 
@@ -22,7 +23,7 @@ export const viewport = { themeColor: '#075365' };
 export default function RootLayout({ children }) {
   return (
     <html lang="id" className={`${anton.variable} ${park.variable}`}>
-      <body>{children}</body>
+      <body><BahasaProvider>{children}</BahasaProvider></body>
     </html>
   );
 }

@@ -1,4 +1,5 @@
 'use client';
+import { useBahasa } from '@/components/Bahasa';
 
 import { useState } from 'react';
 
@@ -23,6 +24,8 @@ const RAK = [
 ];
 
 export default function DemoPerpustakaan() {
+  const { t, lang } = useBahasa();
+
   const [hari, setHari] = useState(0);
   const [pinjaman, setPinjaman] = useState([]);
   const [pesan, setPesan] = useState('Tarik satu buku dari rak untuk meminjamnya.');
@@ -66,35 +69,35 @@ export default function DemoPerpustakaan() {
               style={{ '--warna': b.warna, '--tinta': b.gelap ? '#0b2a3d' : '#fff', height: `${b.tinggi}%`, flexGrow: b.tebal }}
               onClick={() => pinjam(b.judul)}
             >
-              <span>{b.judul}</span>
+              <span>{t(b.judul)}</span>
             </button>
           );
         })}
       </div>
       <div className="meja">
         <div className="meja-hari">
-          <strong>Hari ke-{hari}</strong>
-          <button type="button" className="tombol tombol-gelap" onClick={() => setHari(hari + 1)}>Maju sehari</button>
+          <strong>{t("Hari ke-")}{hari}</strong>
+          <button type="button" className="tombol tombol-gelap" onClick={() => setHari(hari + 1)}>{t("Maju sehari")}</button>
         </div>
-        <p className="pesan" aria-live="polite">{pesan}</p>
+        <p className="pesan" aria-live="polite">{t(pesan)}</p>
         <ul>
           {pinjaman.map((p) => {
             const telat = Math.max(0, hari - p.tempo);
             return (
               <li key={p.judul}>
                 <div>
-                  <b>{p.judul}</b>
-                  <span className={telat ? 'telat' : undefined}>
-                    {telat ? `Terlambat ${telat} hari, denda ${rupiah(hitungDenda(telat))}` : `Kembali paling lambat hari ke-${p.tempo}`}
+                  <b>{t(p.judul)}</b>
+                  <span className={telat ? "telat" : undefined}>
+                    {lang === "en" ? (telat ? `Overdue by ${telat} days, fine ${rupiah(hitungDenda(telat))}` : `Return by day ${p.tempo}`) : (telat ? `Terlambat ${telat} hari, denda ${rupiah(hitungDenda(telat))}` : `Kembali paling lambat hari ke-${p.tempo}`)}
                   </span>
                 </div>
-                <button type="button" aria-label={`Perpanjang ${p.judul}`} onClick={() => perpanjang(p)}>Perpanjang</button>
-                <button type="button" aria-label={`Kembalikan ${p.judul}`} onClick={() => kembalikan(p)}>Kembalikan</button>
+                <button type="button" aria-label={`Perpanjang ${p.judul}`} onClick={() => perpanjang(p)}>{t("Perpanjang")}</button>
+                <button type="button" aria-label={`Kembalikan ${p.judul}`} onClick={() => kembalikan(p)}>{t("Kembalikan")}</button>
               </li>
             );
           })}
         </ul>
-        <p className="catatan">Aturan pinjam dan denda sama dengan kode aslinya. Judul buku hanya contoh, dan persetujuan admin dilewati.</p>
+        <p className="catatan">{t("Aturan pinjam dan denda sama dengan kode aslinya. Judul buku hanya contoh, dan persetujuan admin dilewati.")}</p>
       </div>
     </div>
   );

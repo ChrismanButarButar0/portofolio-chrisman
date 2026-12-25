@@ -1,4 +1,5 @@
 'use client';
+import { useBahasa } from '@/components/Bahasa';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { pelanggan } from '@/data/pelanggan';
@@ -29,6 +30,8 @@ const PUSAT_AWAL = [[40, 50], [48, 55], [56, 45], [64, 52], [72, 48]]; // sengaj
 const pusatAcak = (k) => Array.from({ length: k }, () => [...pelanggan[Math.floor(Math.random() * pelanggan.length)]]);
 
 export default function DemoKMeans() {
+  const { t, lang } = useBahasa();
+
   const [pusat, setPusat] = useState(PUSAT_AWAL);
   const [putaran, setPutaran] = useState(0);
   const [jalan, setJalan] = useState(false);
@@ -79,7 +82,7 @@ export default function DemoKMeans() {
 
   return (
     <div className="panggung klaster">
-      <svg ref={svgRef} viewBox={`0 0 ${L} ${T}`} role="group" aria-label="Sebaran 200 pelanggan menurut pendapatan dan skor belanja" onPointerMove={geser} onPointerUp={() => setSeret(null)} onPointerLeave={() => setSeret(null)}>
+      <svg ref={svgRef} viewBox={`0 0 ${L} ${T}`} role="group" aria-label={t("Sebaran 200 pelanggan menurut pendapatan dan skor belanja")} onPointerMove={geser} onPointerUp={() => setSeret(null)} onPointerLeave={() => setSeret(null)}>
         {[0, 50, 100].map((v) => (
           <g key={v}>
             <line x1="56" x2={L - 20} y1={keY(v)} y2={keY(v)} className="kisi" />
@@ -87,8 +90,8 @@ export default function DemoKMeans() {
           </g>
         ))}
         {[20, 60, 100, 140].map((v) => <text key={v} x={keX(v)} y={T - 24} textAnchor="middle">{v}</text>)}
-        <text x={L - 20} y={T - 4} textAnchor="end">Pendapatan (ribu dolar per tahun)</text>
-        <text x="56" y="14">Skor belanja</text>
+        <text x={L - 20} y={T - 4} textAnchor="end">{t("Pendapatan (ribu dolar per tahun)")}</text>
+        <text x="56" y="14">{t("Skor belanja")}</text>
         {pelanggan.map((p, i) => (
           <g key={i}>
             <line x1={keX(p[0])} y1={keY(p[1])} x2={keX(pusat[milik[i]][0])} y2={keY(pusat[milik[i]][1])} stroke={WARNA[milik[i]]} className="tali" />
@@ -115,16 +118,16 @@ export default function DemoKMeans() {
         ))}
       </svg>
       <div className="klaster-kendali">
-        <label htmlFor="jumlah-k">{pusat.length} kelompok</label>
+        <label htmlFor="jumlah-k">{pusat.length}{t(" kelompok")}</label>
         <input id="jumlah-k" type="range" min="2" max="8" value={pusat.length} onChange={(e) => mulaiUlang(Number(e.target.value))} />
-        <button type="button" className="tombol tombol-gelap" disabled={selesai && !jalan} onClick={() => setJalan(!jalan)}>{jalan ? 'Jeda' : 'Jalankan'}</button>
-        <button type="button" className="tombol tombol-garis-gelap" disabled={selesai || jalan} onClick={maju}>Satu langkah</button>
-        <button type="button" className="tombol tombol-garis-gelap" onClick={() => mulaiUlang(pusat.length)}>Acak pusat</button>
+        <button type="button" className="tombol tombol-gelap" disabled={selesai && !jalan} onClick={() => setJalan(!jalan)}>{jalan ? t("Jeda") : t("Jalankan")}</button>
+        <button type="button" className="tombol tombol-garis-gelap" disabled={selesai || jalan} onClick={maju}>{t("Satu langkah")}</button>
+        <button type="button" className="tombol tombol-garis-gelap" onClick={() => mulaiUlang(pusat.length)}>{t("Acak pusat")}</button>
       </div>
       <p className="klaster-status" aria-live="polite">
-        {selesai ? `Selesai setelah ${putaran} langkah.` : `Langkah ${putaran}.`} Total jarak kuadrat ke pusat: <b>{sebaran.toLocaleString('id-ID')}</b>
+        {selesai ? (lang === "en" ? `Completed after ${putaran} steps.` : `Selesai setelah ${putaran} langkah.`) : (lang === "en" ? `Step ${putaran}.` : `Langkah ${putaran}.`)}{t(" Total jarak kuadrat ke pusat: ")}<b>{sebaran.toLocaleString('id-ID')}</b>
       </p>
-      <p className="catatan">Data Mall Customers dari notebook saya. Seret lingkaran besar untuk memindahkan pusatnya.</p>
+      <p className="catatan">{t("Data Mall Customers dari notebook saya. Seret lingkaran besar untuk memindahkan pusatnya.")}</p>
     </div>
   );
 }

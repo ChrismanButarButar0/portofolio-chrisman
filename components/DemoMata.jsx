@@ -1,4 +1,5 @@
 'use client';
+import { useBahasa } from '@/components/Bahasa';
 
 import { useEffect, useRef, useState } from 'react';
 import { buatPutaran, useAnimasi } from './gerak';
@@ -29,6 +30,8 @@ const garisMata = (m) => `M70 180C190 ${m.atas} 410 ${m.atas} 530 180C410 ${m.ba
 const AWAL = ukurMata(1);
 
 export default function DemoMata() {
+  const { t } = useBahasa();
+
   const svgRef = useRef(null);
   const grafikRef = useRef(null);
   const earRef = useRef(null);
@@ -148,7 +151,7 @@ export default function DemoMata() {
       <button
         type="button"
         className="mata-tombol"
-        aria-label="Tahan untuk menutup mata"
+        aria-label={t("Tahan untuk menutup mata")}
         onPointerDown={() => { tahanRef.current = true; }}
         onKeyDown={(e) => tombolSpasi(e, true)}
         onKeyUp={(e) => tombolSpasi(e, false)}
@@ -178,9 +181,9 @@ export default function DemoMata() {
         </svg>
       </button>
       <div className="mata-status">
-        <strong aria-live="assertive">{waspada ? 'Waspada, mata tertutup!' : 'Tekan dan tahan matanya'}</strong>
+        <strong aria-live="assertive">{waspada ? t("Waspada, mata tertutup!") : t("Tekan dan tahan matanya")}</strong>
         <button type="button" className="tombol tombol-gelap" aria-pressed={suara} onClick={gantiSuara}>
-          {suara ? 'Matikan suara' : 'Nyalakan suara'}
+          {suara ? t("Matikan suara") : t("Nyalakan suara")}
         </button>
       </div>
       <svg className="mata-grafik" viewBox="0 0 600 84" preserveAspectRatio="none" aria-hidden="true">
@@ -188,10 +191,10 @@ export default function DemoMata() {
         <polyline ref={grafikRef} points="" />
       </svg>
       <p className="mata-angka">
-        <span>Bukaan mata (EAR) <b ref={earRef}>{AWAL.ear.toFixed(2).replace('.', ',')}</b></span>
-        <span>Tertutup <b ref={detikRef}>0,0</b> dari {BATAS_DETIK} detik</span>
+        <span>{t("Bukaan mata (EAR) ")}<b ref={earRef}>{AWAL.ear.toFixed(2).replace('.', ',')}</b></span>
+        <span>{t("Tertutup ")}<b ref={detikRef}>0,0</b>{t(" dari ")}{BATAS_DETIK}{t(" detik")}</span>
       </p>
-      <p className="catatan">Ilustrasi satu aturan saja, dihitung dari enam titik pada gambar. Kamera Anda tidak dipakai.</p>
+      <p className="catatan">{t("Ilustrasi satu aturan saja, dihitung dari enam titik pada gambar. Kamera Anda tidak dipakai.")}</p>
     </div>
   );
 }

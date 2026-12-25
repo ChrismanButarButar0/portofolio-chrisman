@@ -21,9 +21,10 @@ export const jumlahPerRepo = Object.keys(REPO).map((repo) => ({
   jumlah: daftarCommit.filter((c) => c.repo === repo).length,
 }));
 
-export function tulisTanggal(hari) {
+export function tulisTanggal(hari, lang = "id") {
   const [tahun, bulan, tanggal] = hari.split('-').map(Number);
-  return `${tanggal} ${BULAN[bulan - 1]} ${tahun}`;
+  const namaBulan = lang === "en" ? new Intl.DateTimeFormat("en", { month: "short", timeZone: "UTC" }).format(new Date(Date.UTC(tahun, bulan - 1, tanggal))) : BULAN[bulan - 1];
+  return `${tanggal} ${namaBulan} ${tahun}`;
 }
 
 // Kolom barisan: satu bulan satu kolom. Bulan kosong di antara commit tetap ditampilkan, kecuali jeda panjang 2025.

@@ -1,4 +1,5 @@
 'use client';
+import { useBahasa } from '@/components/Bahasa';
 
 import { useEffect, useRef, useState } from 'react';
 import { buatPutaran, useAnimasi } from './gerak';
@@ -66,6 +67,8 @@ function arahkan(ikan, semua, pakan, batasAir, waktu, senter) {
 }
 
 export default function Kawanan() {
+  const { t, lang } = useBahasa();
+
   const kanvasRef = useRef(null);
   const kolamRef = useRef(null);
   const keadaan = useRef({ berbaris: false, pilihan: null, pakan: [], penunjuk: null, kursor: null, gambar: () => {} });
@@ -181,7 +184,8 @@ export default function Kawanan() {
       kolomBulan.forEach((k, i) => {
         const x = b.kiri + (i + 0.5) * b.lebarKolom;
         c.font = `700 ${b.lebarKolom < 46 ? 13 : 16}px ${fontTeks}`;
-        c.fillText(b.lebarKolom < 30 ? k.label[0] : k.label, x, b.alas + 22);
+        const label = lang === "en" ? ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(k.kunci.slice(5)) - 1] : k.label;
+        c.fillText(b.lebarKolom < 30 ? label[0] : label, x, b.alas + 22);
         c.fillText(k.jumlah, x, b.alas - tinggiKolom(k) - 8);
         if (i === 0 || kolomBulan[i - 1].tahun !== k.tahun) {
           c.font = `400 13px ${fontTeks}`;
@@ -191,7 +195,7 @@ export default function Kawanan() {
     };
 
     const tulisLabel = (ikan) => {
-      const teks = `${REPO[ikan.repo].label}, ${tulisTanggal(ikan.hari)}`;
+      const teks = `${REPO[ikan.repo].label}, ${tulisTanggal(ikan.hari, lang)}`;
       c.font = `700 15px ${fontTeks}`;
       c.textAlign = 'left';
       const w = c.measureText(teks).width + 24;
@@ -294,7 +298,7 @@ export default function Kawanan() {
       removeEventListener('pointermove', ikutiKursor);
       document.documentElement.removeEventListener('pointerleave', kursorPergi);
     };
-  }, [animasi]);
+  }, [animasi, lang]);
 
   const beriMakan = (x, y) => {
     for (let i = 0; i < 9; i += 1) {
@@ -315,11 +319,8 @@ export default function Kawanan() {
       <canvas ref={kanvasRef} className="kawanan-kanvas" aria-hidden="true" />
       <section className="kawanan" id="commit" aria-labelledby="judul-commit">
         <div className="kawanan-kepala">
-          <h2 id="judul-commit">{daftarCommit.length} commit, {daftarCommit.length} ikan</h2>
-          <p>
-            Setiap ikan adalah satu commit saya di GitHub. Dekati seekor untuk melihat repo dan tanggalnya, atau klik airnya untuk
-            memberi makan.
-          </p>
+          <h2 id="judul-commit">{daftarCommit.length}{t(" commit, ")}{daftarCommit.length}{t(" ikan")}</h2>
+          <p>{t("Setiap ikan adalah satu commit saya di GitHub. Dekati seekor untuk melihat repo dan tanggalnya, atau klik airnya untuk memberi makan.")}</p>
         </div>
         <div
           ref={kolamRef}
@@ -334,10 +335,10 @@ export default function Kawanan() {
         />
         <div className="kawanan-kendali">
           <button type="button" className="tombol" aria-pressed={berbaris} onClick={() => setBerbaris(!berbaris)}>
-            {berbaris ? 'Lepaskan ikan' : 'Baris menurut bulan'}
+            {berbaris ? t("Lepaskan ikan") : t("Baris menurut bulan")}
           </button>
-          <button type="button" className="tombol tombol-garis" disabled={berbaris} onClick={beriMakanDiTengah}>Beri makan</button>
-          <div className="jenis" role="group" aria-label="Sorot satu repo">
+          <button type="button" className="tombol tombol-garis" disabled={berbaris} onClick={beriMakanDiTengah}>{t("Beri makan")}</button>
+          <div className="jenis" role="group" aria-label={t("Sorot satu repo")}>
             {jumlahPerRepo.map(({ repo, jumlah }) => (
               <button key={repo} type="button" aria-pressed={pilihan === repo} onClick={() => setPilihan(pilihan === repo ? null : repo)}>
                 <i style={{ background: REPO[repo].warna }} />

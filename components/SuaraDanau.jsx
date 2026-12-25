@@ -1,4 +1,5 @@
 'use client';
+import { useBahasa } from '@/components/Bahasa';
 
 import { useEffect, useRef, useState } from 'react';
 
@@ -61,6 +62,8 @@ function buatSuara() {
 }
 
 export default function SuaraDanau() {
+  const { t } = useBahasa();
+
   const suaraRef = useRef(null);
   const [nyala, setNyala] = useState(false);
 
@@ -92,7 +95,7 @@ export default function SuaraDanau() {
   };
 
   return (
-    <button type="button" className="suara" aria-pressed={nyala} aria-label="Suara danau" title={nyala ? 'Matikan suara danau' : 'Nyalakan suara danau'} onClick={ganti}>
+    <button type="button" className="suara" aria-pressed={nyala} aria-label={t("Suara danau")} title={nyala ? t("Matikan suara danau") : t("Nyalakan suara danau")} onClick={ganti}>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor" />
         <path d={nyala ? 'M16 9q2 3 0 6M19 6q4 6 0 12' : 'M16 9.5l5 5M21 9.5l-5 5'} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
